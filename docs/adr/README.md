@@ -55,5 +55,7 @@ ADRを作成した際に、以下の表へ追加し、タイトルから文書�
 | 番号 | タイトル | ステータス |
 | --- | --- | --- |
 | 0001 | [pnpm Workspacesによるモノレポの採用](0001-use-pnpm-workspaces.md) | Accepted |
+| 0002 | [WebとAPIを独立したWorkersとして構成する](0002-use-two-workers.md) | Accepted |
+| 0003 | [Cloudflare CLIとVite plugin v2系の採用](0003-use-cloudflare-cli.md) | Accepted |
 
 Gitでの記録方法は[Gitの運用ルール](../git-workflow.md)に従う。
