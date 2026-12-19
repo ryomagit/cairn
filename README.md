@@ -26,10 +26,12 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 
 - 整備済み：学習を重視した作業ルール、Git・ADRの運用ルール、ADRテンプレート
 - 整備済み：Gitの初回コミットとGitHubへのpush、GitHubのmain保護とSquashマージの設定
-- アプリの実装状況：モノレポ設定、Web・API、DB、認証、CIは未構築
+- 完了：Node.js 26.15.1・pnpm 12.30.1のバージョン固定
+- 完了：pnpm Workspacesの基本設定と内部パッケージ参照の確認
+- アプリの実装状況：Web・API、DB、認証、CIは未構築
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
-- 次の作業：Node.js・pnpmの役割とバージョン選定、開発環境の構築
+- 次の作業：TypeScript strict、共通型チェック、lint・formatの設定
 
 アプリの起動コマンドは、ローカル開発環境を構築する段階で追加します。技術の採用方針と、インストール・ビルド・デプロイによる動作確認の完了は区別して管理します。
 

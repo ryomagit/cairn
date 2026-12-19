@@ -203,10 +203,12 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | プロジェクト概要 | READMEと本文書に記載 |
 | 個別の設計ADR | [初期ADR 0001〜0003](adr/README.md)を記録 |
 | Phase 0実装計画 | [作業単位と完了条件](plans/phase-0.md)を記録 |
-| pnpm Workspaces・Web・API・DB・認証・CI | 未構築 |
+| Node.js・pnpmのバージョン固定 | Node.js 26.15.1・pnpm 12.30.1を指定し、ローカル環境で確認済み |
+| pnpm Workspaces | `apps/*`・`packages/*`を登録し、4パッケージの認識と`@cairn/shared`の内部参照を確認済み |
+| Web・API・DB・認証・CI | 未構築 |
 | Cloudflareでのビルド・デプロイ検証 | 未実施 |
 
-直近の作業はNode.js・pnpmの役割の理解とバージョン選定、開発環境の構築です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
+直近の作業はTypeScript strict、共通型チェック、lint・formatの設定です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 
