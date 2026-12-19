@@ -201,11 +201,11 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | mainのRuleset | Active。PR必須、承認0人、削除・force push禁止、Bypassなし。CIチェックはまだ必須化していない |
 | Codexのプロジェクト設定 | .codex/config.tomlにworkspace-writeを指定。通常のプロジェクトファイルへの書き込みを確認済み |
 | プロジェクト概要 | READMEと本文書に記載 |
-| 個別の設計ADR | 未作成。最初はpnpm Workspacesの採用理由を記録する予定 |
+| 個別の設計ADR | [ADR-0001：pnpm Workspacesによるモノレポの採用](adr/0001-use-pnpm-workspaces.md)を記録 |
 | pnpm Workspaces・Web・API・DB・認証・CI | 未構築 |
 | Cloudflareでのビルド・デプロイ検証 | 未実施 |
 
-直近の順序は「プロジェクト概要を文書化する」「最初のADRを記録する」「開発環境の構築へ進む」です。作業単位ごとに説明と分担確認を行い、段階的に進めます。
+直近の作業は残る初期設計判断の記録と開発環境の構築です。作業単位ごとに説明と分担確認を行い、段階的に進めます。
 
 ## 11. 次の段階で具体化する事項
 
