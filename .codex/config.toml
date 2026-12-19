@@ -1,0 +1,2 @@
+# Cairnプロジェクトのサンドボックス設定
+sandbox_mode = "workspace-write"
