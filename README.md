@@ -28,7 +28,8 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 整備済み：Gitの初回コミットとGitHubへのpush、GitHubのmain保護とSquashマージの設定
 - アプリの実装状況：モノレポ設定、Web・API、DB、認証、CIは未構築
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
-- 次の作業：残る初期設計判断の記録と開発環境の構築
+- 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
+- 次の作業：Node.js・pnpmの役割とバージョン選定、開発環境の構築
 
 アプリの起動コマンドは、ローカル開発環境を構築する段階で追加します。技術の採用方針と、インストール・ビルド・デプロイによる動作確認の完了は区別して管理します。
 
@@ -41,5 +42,6 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 | [Gitの運用ルール](docs/git-workflow.md) | ブランチ、コミット、PR、マージの運用 |
 | [ADRの運用ルールと一覧](docs/adr/README.md) | 設計判断の記録方法と履歴 |
 | [ADRテンプレート](docs/adr/template.md) | 設計判断を記録するためのひな形 |
+| [Phase 0実装計画](docs/plans/phase-0.md) | 基盤構築の作業単位と完了条件 |
 
 新しいセッションでは、READMEとプロジェクト概要を読んだうえで、対象ファイルとGitの状態を確認してから作業を始めてください。
