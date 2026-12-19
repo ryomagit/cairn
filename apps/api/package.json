@@ -1,0 +1,8 @@
+{
+  "name": "@cairn/api",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@cairn/shared": "workspace:*"
+  }
+}
