@@ -208,10 +208,11 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | TypeScript・lint・format | 共通`strict`設定とルートの型チェック実行窓口、Biome 2.6.11の確認・自動修正コマンドを設定。API・Web Workerの型チェックとBiomeチェックを確認済み |
 | API Worker | Honoを導入し、`GET /api/health`を実装。ローカル応答を確認済み |
 | Web Worker | TanStack Startを導入し、トップページのSSRとローカルビルドを確認済み |
-| WebとAPIの接続・DB・認証・CI | 未構築 |
+| WebとAPIの接続 | HTTP Service Bindingで接続。Web経由のGET・POST転送と、トップページのSSRからのAPI呼び出しをローカルで確認済み |
+| DB・認証・CI | 未構築 |
 | Cloudflareでのビルド・デプロイ検証 | `cf build`とローカルWorkerの動作を確認済み。本番デプロイは未実施 |
 
-次の作業はService BindingによるWeb WorkerとAPI Workerの接続です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
+次の作業はAPI WorkerのローカルD1接続と、Drizzleによる最小クエリの確認です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 
