@@ -30,12 +30,13 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 完了：pnpm Workspacesの基本設定と内部パッケージ参照の確認
 - 完了：TypeScript strictの共通設定、ルートの型チェック実行窓口、Biomeの確認・自動修正コマンド
 - 完了：Hono API Workerの基盤と`GET /api/health`を実装し、Biome・型チェック・ビルド・ローカル応答を確認
-- アプリの実装状況：APIはヘルスチェックのみ。Web、DB、認証、CIは未構築
+- 完了：TanStack StartのWeb Workerを構築し、トップページのSSRとビルドを確認
+- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。DB、認証、CIは未構築
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
-- 次の作業：TanStack Startを使ったWeb Workerの基盤構築
+- 次の作業：Service BindingでWeb WorkerとAPI Workerを接続
 
-API Workerは`pnpm --filter @cairn/api dev`でローカル起動できます。Webを含む一括起動コマンドは後続の作業で整備します。技術の採用方針と、インストール・ビルド・デプロイによる動作確認の完了は区別して管理します。
+API Workerは`pnpm --filter @cairn/api dev`でローカル起動できます。Web Workerは `pnpm --filter @cairn/web dev` でローカル起動できます。一括起動コマンドは後続の作業で整備します。技術の採用方針と、インストール・ビルド・デプロイによる動作確認の完了は区別して管理します。
 
 ## 文書の読み方
 
