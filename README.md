@@ -34,10 +34,11 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 完了（P0-07）：Web WorkerとAPI WorkerをService Bindingで接続し、HTTP転送とSSRからのAPI呼び出しをローカルで確認
 - 完了（P0-08）：API WorkerからDrizzle経由でローカルD1に接続し、`SELECT 1` の応答を確認
 - 完了（P0-09）：開発環境の一括起動と、Vitest・PlaywrightによるヘルスチェックとSSRの確認を整備
-- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。DBスキーマ、認証、CIは未構築
+- 完了（P0-10）：GitHub Actionsで依存関係のインストール、Biome、型チェック、Vitest、Playwright、両Workerのビルドを実行し、`Validate pull request` を `main` の必須チェックに設定
+- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。DBスキーマと認証は未構築
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
-- 次の作業：GitHub ActionsでCIを整備
+- 次の作業：Cloudflareの開発環境で、公開Web Workerから非公開API Workerへの疎通を確認
 
 リポジトリルートで `pnpm dev` を実行するとWebとAPIの両Workerが起動します。各WorkerのURLは起動ログに表示されます。
 

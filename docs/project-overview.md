@@ -198,7 +198,7 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | Git初期化・初回コミット・GitHubへのpush | 完了 |
 | GitHubの公開範囲 | Public |
 | GitHubのマージ方法 | Squashのみ許可。コミット名には常にPRタイトルを使用 |
-| mainのRuleset | Active。PR必須、承認0人、削除・force push禁止、Bypassなし。CIチェックはまだ必須化していない |
+| mainのRuleset | Active。PR必須、承認0人、削除・force push禁止、Bypassなし。GitHub Actionsの `Validate pull request` が必須 |
 | Codexのプロジェクト設定 | .codex/config.tomlにworkspace-writeを指定。通常のプロジェクトファイルへの書き込みを確認済み |
 | プロジェクト概要 | READMEと本文書に記載 |
 | 個別の設計ADR | [初期ADR 0001〜0003](adr/README.md)を記録 |
@@ -211,10 +211,11 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | WebとAPIの接続 | HTTP Service Bindingで接続。Web経由のGET・POST転送と、トップページのSSRからのAPI呼び出しをローカルで確認済み |
 | DB接続 | API WorkerにD1 Bindingを追加し、`packages/db` のDrizzle経由でローカルD1への `SELECT 1` を確認済み |
 | ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでHonoのヘルスチェック、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
-| DBスキーマ・認証・CI | 未構築 |
+| CI | `main` 向けPRで依存関係のインストール、Biome、型チェック、Vitest、Playwright、API・Web Workerのビルドを実行し、成功を確認済み |
+| DBスキーマ・認証 | 未構築 |
 | Cloudflareでのビルド・デプロイ検証 | `cf build`とローカルWorkerの動作を確認済み。本番デプロイは未実施 |
 
-次の作業はGitHub ActionsによるCIの整備です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
+次の作業はCloudflareの開発環境で、公開Web Workerから非公開API Workerへの疎通を確認することです。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 
@@ -223,7 +224,6 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 - DBスキーマ、API仕様、マイグレーションの生成・適用手順
 - タグ・キーワード検索・Markdownエディターの具体的な実装
 - GitHub OAuthの環境別設定と、Cookie・SSRの扱い
-- CIの具体的なチェックと、GitHub Rulesetの必須チェックへの追加
 - 本番公開に向けたCloudflareのアカウント・リソース・公開先の設定
 
 これらは対応する作業単位で説明・検証し、重要な判断をADRに記録します。
