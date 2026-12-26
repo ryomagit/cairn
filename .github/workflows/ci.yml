@@ -33,3 +33,6 @@ jobs:
 
       - name: Run type checks
         run: pnpm run typecheck
+
+      - name: Run API tests
+        run: pnpm --filter @cairn/api run test
