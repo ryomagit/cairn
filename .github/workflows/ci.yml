@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   checks:
-    name: Biome and typecheck
+    name: Validate pull request
     runs-on: ubuntu-latest
 
     steps:
