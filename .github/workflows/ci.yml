@@ -42,3 +42,9 @@ jobs:
 
       - name: Run end-to-end tests
         run: pnpm run test:e2e
+
+      - name: Build API Worker
+        run: pnpm --filter @cairn/api run build
+
+      - name: Build Web Worker
+        run: pnpm --filter @cairn/web run build
