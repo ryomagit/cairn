@@ -1,4 +1,4 @@
-import type { CloudflareConfig } from "cf/config";
+import { bindings, type CloudflareConfig } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default {
@@ -8,6 +8,9 @@ export default {
     compatibilityDate: "2026-12-16",
     observability: {
       enabled: true,
+    },
+    env: {
+      DB: bindings.d1(),
     },
   },
 } satisfies CloudflareConfig;
