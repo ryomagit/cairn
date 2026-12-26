@@ -36,3 +36,9 @@ jobs:
 
       - name: Run API tests
         run: pnpm --filter @cairn/api run test
+
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        run: pnpm run test:e2e
