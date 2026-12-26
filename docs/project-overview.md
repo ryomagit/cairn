@@ -210,10 +210,11 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | Web Worker | TanStack Startを導入し、トップページのSSRとローカルビルドを確認済み |
 | WebとAPIの接続 | HTTP Service Bindingで接続。Web経由のGET・POST転送と、トップページのSSRからのAPI呼び出しをローカルで確認済み |
 | DB接続 | API WorkerにD1 Bindingを追加し、`packages/db` のDrizzle経由でローカルD1への `SELECT 1` を確認済み |
+| ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでHonoのヘルスチェック、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
 | DBスキーマ・認証・CI | 未構築 |
 | Cloudflareでのビルド・デプロイ検証 | `cf build`とローカルWorkerの動作を確認済み。本番デプロイは未実施 |
 
-次の作業は開発環境の一括起動と、Vitest・Playwrightの最小構成の整備です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
+次の作業はGitHub ActionsによるCIの整備です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 

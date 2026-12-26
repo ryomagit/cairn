@@ -33,12 +33,16 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 完了：TanStack StartのWeb Workerを構築し、トップページのSSRとビルドを確認
 - 完了（P0-07）：Web WorkerとAPI WorkerをService Bindingで接続し、HTTP転送とSSRからのAPI呼び出しをローカルで確認
 - 完了（P0-08）：API WorkerからDrizzle経由でローカルD1に接続し、`SELECT 1` の応答を確認
+- 完了（P0-09）：開発環境の一括起動と、Vitest・PlaywrightによるヘルスチェックとSSRの確認を整備
 - アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。DBスキーマ、認証、CIは未構築
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
-- 次の作業：開発環境の一括起動とVitest・Playwrightの最小構成を整備
+- 次の作業：GitHub ActionsでCIを整備
 
-API Workerは`pnpm --filter @cairn/api dev`でローカル起動できます。Web Workerは `pnpm --filter @cairn/web dev` でローカル起動できます。一括起動コマンドは後続の作業で整備します。技術の採用方針と、インストール・ビルド・デプロイによる動作確認の完了は区別して管理します。
+リポジトリルートで `pnpm dev` を実行するとWebとAPIの両Workerが起動します。各WorkerのURLは起動ログに表示されます。
+
+- APIのテストは `pnpm --filter @cairn/api run test` で実行します。
+- E2Eテストは `pnpm exec playwright install chromium` でChromiumを用意し、`pnpm run test:e2e` で実行します。Playwrightがポート5173と5174でWorkerを起動するため、一括起動中なら先に停止してください。
 
 ## 文書の読み方
 
