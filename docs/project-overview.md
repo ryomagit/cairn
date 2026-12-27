@@ -213,9 +213,11 @@ Phase 3の本格的なUI構築に先立ち、必要に応じてAPIや認証の�
 | ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでHonoのヘルスチェック、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
 | CI | `main` 向けPRで依存関係のインストール、Biome、型チェック、Vitest、Playwright、API・Web Workerのビルドを実行し、成功を確認済み |
 | DBスキーマ・認証 | 未構築 |
-| Cloudflareでのビルド・デプロイ検証 | `cf build`とローカルWorkerの動作を確認済み。本番デプロイは未実施 |
+| Cloudflareの開発環境 | `cairn-web-dev` と `cairn-api-dev` をデプロイ済み。Web経由の `/api/health` とトップページのSSRはHTTP 200、APIの `workers.dev` URLへの直接アクセスはHTTP 404を確認 |
+| クラウド上のD1 | API Workerの `DB` Bindingに開発用D1を指定。クラウド上でのSQL実行は未確認 |
+| 本番デプロイ | 未実施 |
 
-次の作業はCloudflareの開発環境で、公開Web Workerから非公開API Workerへの疎通を確認することです。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
+次の作業は実際の構成とコマンドに合わせたアーキテクチャと開発手順の文書整備です。[Phase 0実装計画](plans/phase-0.md)に従い、作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 
