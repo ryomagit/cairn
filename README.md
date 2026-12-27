@@ -39,7 +39,8 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
 - 完了（P0-11）：Cloudflareの開発環境で、公開Web Workerから非公開API WorkerへのService BindingとトップページのSSRを確認
-- 次の作業：実際の構成とコマンドに合わせて、アーキテクチャと開発手順の文書を整備
+- 完了（P0-12）：実際の構成とコマンドに合わせて、アーキテクチャと開発手順を文書化
+- 次の作業：Phase 1のDB設計とAPI仕様の具体化
 
 リポジトリルートで `pnpm dev` を実行するとWebとAPIの両Workerが起動します。各WorkerのURLは起動ログに表示されます。
 
@@ -51,6 +52,8 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 | 文書 | 内容 |
 | --- | --- |
 | [プロジェクト概要](docs/project-overview.md) | 目的、要件、技術スタック、構成、ロードマップの正本 |
+| [アーキテクチャ](docs/architecture.md) | 実装済みのWorker構成、リクエストの流れ、開発環境での公開範囲 |
+| [開発手順](docs/development.md) | 環境準備、ローカル起動、テスト、ビルド、開発環境へのデプロイ |
 | [AGENTS.md](AGENTS.md) | 学習を重視した進め方、作業単位ごとの分担、エージェントへの指示 |
 | [Gitの運用ルール](docs/git-workflow.md) | ブランチ、コミット、PR、マージの運用 |
 | [ADRの運用ルールと一覧](docs/adr/README.md) | 設計判断の記録方法と履歴 |
