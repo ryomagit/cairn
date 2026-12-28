@@ -79,7 +79,7 @@ pnpm --filter @cairn/api run build
 pnpm --filter @cairn/web run build
 ```
 
-`check` はBiome、`typecheck` はWeb・API・DBの型チェックです。APIのVitestはHonoのヘルスチェックを直接呼びます。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
+`check` はBiome、`typecheck` はWeb・API・DB・sharedの型チェックです。VitestはsharedのZodスキーマとAPIのHonoヘルスチェックを個別にテストします。sharedのテストだけ実行するには `pnpm --filter @cairn/shared run test` を使います。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
 
 PlaywrightでWeb経由のAPI疎通とSSRを確認するには、Chromiumを用意して次を実行します。テストはWorkerをポート5173と5174で起動するため、それらのポートを使っているローカル開発サーバーは先に停止してください。
 
