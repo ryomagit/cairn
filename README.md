@@ -22,7 +22,7 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 
 ## 現在の開発状況
 
-開発ロードマップのPhase 0（基盤構築）を進めています。
+Phase 0（基盤構築）を完了し、[Phase 1（データベース・API）](docs/plans/phase-1.md)を進めています。
 
 - 整備済み：学習を重視した作業ルール、Git・ADRの運用ルール、ADRテンプレート
 - 整備済み：Gitの初回コミットとGitHubへのpush、GitHubのmain保護とSquashマージの設定
@@ -35,12 +35,13 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 - 完了（P0-08）：API WorkerからDrizzle経由でローカルD1に接続し、`SELECT 1` の応答を確認
 - 完了（P0-09）：開発環境の一括起動と、Vitest・PlaywrightによるヘルスチェックとSSRの確認を整備
 - 完了（P0-10）：GitHub Actionsで依存関係のインストール、Biome、型チェック、Vitest、Playwright、両Workerのビルドを実行し、`Validate pull request` を `main` の必須チェックに設定
-- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。DBスキーマと認証は未構築
+- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。ナレッジAPIと認証は未実装
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
 - 完了（P0-11）：Cloudflareの開発環境で、公開Web Workerから非公開API WorkerへのService BindingとトップページのSSRを確認
 - 完了（P0-12）：実際の構成とコマンドに合わせて、アーキテクチャと開発手順を文書化
-- 次の作業：Phase 1のDB設計とAPI仕様の具体化
+- 完了（P1-01〜02）：ナレッジのデータモデルを決め、Drizzleスキーマと取得・登録用の型を定義。DBパッケージの型チェックを追加
+- 次の作業（P1-03）：初回マイグレーションを生成し、ローカルD1にテーブルを作成
 
 リポジトリルートで `pnpm dev` を実行するとWebとAPIの両Workerが起動します。各WorkerのURLは起動ログに表示されます。
 
@@ -59,5 +60,6 @@ pnpm Workspacesによるモノレポとし、WebとAPIを独立したCloudflare 
 | [ADRの運用ルールと一覧](docs/adr/README.md) | 設計判断の記録方法と履歴 |
 | [ADRテンプレート](docs/adr/template.md) | 設計判断を記録するためのひな形 |
 | [Phase 0実装計画](docs/plans/phase-0.md) | 基盤構築の作業単位と完了条件 |
+| [Phase 1実装計画](docs/plans/phase-1.md) | ナレッジのデータモデル、APIの作業単位と確認方法 |
 
 新しいセッションでは、READMEとプロジェクト概要を読んだうえで、対象ファイルとGitの状態を確認してから作業を始めてください。
