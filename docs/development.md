@@ -26,6 +26,49 @@ Web WorkerとAPI Workerが一括で起動します。ポートは空き状況と
 
 個別に起動する場合は `pnpm --filter @cairn/api dev` と `pnpm --filter @cairn/web dev` を使います。WebからAPIを利用するときは両方を起動します。Codexに起動やブラウザでの共同確認を任せる場合は [`run-cairn`](../.agents/skills/run-cairn/SKILL.md) を使えます。
 
+### ローカルD1にマイグレーションを適用する
+
+初回セットアップ時や新しいマイグレーションを取り込んだときは、まず未適用のファイルを確認します。
+
+```sh
+pnpm db:migrations:list:local
+```
+
+表示された[SQL](../packages/db/migrations/)を確認してから、次の順で適用し、未適用分が残っていないことを確認します。
+
+```sh
+pnpm db:migrations:apply:local
+pnpm db:migrations:list:local
+```
+
+両スクリプトはAPIパッケージから `cf` を `--local` 付きで実行します。適用履歴はローカルD1の `d1_migrations` に記録され、再実行時には適用済みのファイルがスキップされます。
+
+### スキーマを変更したときにSQLを生成する
+
+[スキーマ](../packages/db/src/schema.ts)を変更したら、変更内容に合わせて名前を付けます。次は初回生成時の例です。既存のSQLを適用するだけなら生成は不要です。
+
+```sh
+pnpm db:generate --name=create_knowledge_entries
+```
+
+Drizzle Kitは前回のスナップショットとの差分からSQLを生成します。この時点ではD1に変更はありません。生成されたSQLをレビューし、上記の手順でローカル適用を確認します。`packages/db/migrations/` のSQLと `meta/` 内のJSONは一緒にGitで管理します。
+
+### Local ExplorerでローカルD1を確認する
+
+1. API Workerを起動します。`pnpm dev` で起動済みならそのまま使えます。
+2. D1の `DB` BindingはAPI Workerにあるため、`apps/api dev` のログに表示されたURLの末尾に `/cdn-cgi/local/explorer` を付けてブラウザで開きます。APIがポート5173で起動した場合は [http://localhost:5173/cdn-cgi/local/explorer](http://localhost:5173/cdn-cgi/local/explorer) です。
+3. [Local Explorer](https://developers.cloudflare.com/workers/local-development/local-explorer/) でD1の対象データベースを選び、SQL Studioでテーブルを確認します。初回マイグレーションの適用後は `knowledge_entries` と `d1_migrations` が表示されます。
+
+SQLエディターで次のクエリを実行すると、適用済みのマイグレーションを確認できます。
+
+```sql
+SELECT id, name, applied_at FROM d1_migrations ORDER BY id;
+```
+
+初回の適用後は `0000_create_knowledge_entries.sql` が履歴に含まれます。未適用のファイルはリポジトリルートで `pnpm db:migrations:list:local` を実行して確認できます。
+
+ローカルD1のデータと適用履歴はクラウド側と独立しています。Cairnで使用中の `cf` v1.2.0では `cf d1 query --local` が404を返すため、ローカルのSQL実行にはSQL Studioを使います。`--local` を外すとクラウド側が対象になります。
+
 ## 3. チェック・テスト・ビルドを実行する
 
 ```sh
@@ -36,7 +79,7 @@ pnpm --filter @cairn/api run build
 pnpm --filter @cairn/web run build
 ```
 
-`check` はBiome、`typecheck` はWebとAPIの型チェックです。APIのVitestはHonoのヘルスチェックを直接呼びます。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
+`check` はBiome、`typecheck` はWeb・API・DBの型チェックです。APIのVitestはHonoのヘルスチェックを直接呼びます。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
 
 PlaywrightでWeb経由のAPI疎通とSSRを確認するには、Chromiumを用意して次を実行します。テストはWorkerをポート5173と5174で起動するため、それらのポートを使っているローカル開発サーバーは先に停止してください。
 

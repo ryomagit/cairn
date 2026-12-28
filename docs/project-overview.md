@@ -213,16 +213,17 @@ Phase 0を完了し、[Phase 1の実装計画](plans/phase-1.md)に沿ってデ�
 | ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでHonoのヘルスチェック、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
 | CI | `main` 向けPRで依存関係のインストール、Biome、型チェック、Vitest、Playwright、API・Web Workerのビルドを実行し、成功を確認済み |
 | DB設計・スキーマ（P1-01〜02） | 所有者を含む6列、タイトルのCHECK制約、一覧用の複合インデックスをDrizzleで定義。取得・登録用の型を公開し、DB単体とワークスペース全体の型チェックを確認済み |
-| ナレッジテーブル・API・認証 | D1へのマイグレーションは未実施。ナレッジAPIと認証は未実装 |
+| 初回マイグレーション（P1-03） | ローカルD1でテーブル・制約・索引と再適用時の履歴を確認。クラウドD1には未適用 |
+| ナレッジAPI・認証 | 未実装 |
 | Cloudflareの開発環境 | `cairn-web-dev` と `cairn-api-dev` をデプロイ済み。Web経由の `/api/health` とトップページのSSRはHTTP 200、APIの `workers.dev` URLへの直接アクセスはHTTP 404を確認 |
 | クラウド上のD1 | API Workerの `DB` Bindingに開発用D1を指定。クラウド上でのSQL実行は未確認 |
 | 本番デプロイ | 未実施 |
 
-[アーキテクチャ](architecture.md)と[開発手順](development.md)にPhase 0の構成とコマンドを記録しました。次はP1-03で初回マイグレーションを生成し、ローカルD1に適用します。作業単位ごとに説明と分担確認を行います。
+[アーキテクチャ](architecture.md)と[開発手順](development.md)にPhase 0の構成とコマンドを記録しました。次はP1-04でZodとOpenAPIを使ってナレッジAPIを設計します。作業単位ごとに説明と分担確認を行います。
 
 ## 11. 次の段階で具体化する事項
 
-- マイグレーションの生成・適用手順とナレッジAPIの仕様
+- ナレッジAPIの仕様とクラウドD1へのマイグレーション適用手順
 - タグ・キーワード検索・Markdownエディターの具体的な実装
 - GitHub OAuthの環境別設定と、Cookie・SSRの扱い
 - 本番公開に向けたCloudflareのアカウント・リソース・公開先の設定

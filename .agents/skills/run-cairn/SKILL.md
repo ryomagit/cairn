@@ -15,7 +15,8 @@ description: Cairnのローカル開発Workerを起動する。WebやAPIの起�
 
 - APIの基本応答はAPI側の `GET /api/health` で 200 と `{"status":"ok"}` を確認する。Service Bindingの確認では同じパスをWeb側に送る。
 - SSRはWeb側の `GET /` の初回HTMLをcurlで取得する。API状態の表示を確認する際は、Reactが文字列の間に挿入するHTMLコメントも考慮する。
-- D1の一時確認ルートは現在のコードにあれば使う。P0-08の例はAPI側の `GET /api/_debug/db` で、200 と `{"ok":1}` が目安。
+- ローカルD1の確認にはAPI Workerの起動URLに `/cdn-cgi/local/explorer` を付け、下記の実ブラウザ確認手順でLocal Explorerを開く。D1のSQL Studioで `knowledge_entries` の存在と `SELECT name, applied_at FROM d1_migrations ORDER BY id;` の結果を確認する。初回適用後は `0000_create_knowledge_entries.sql` が履歴にある。
+- 未適用分はルートの `pnpm db:migrations:list:local` で確認する。確認のみの依頼では適用やデータ変更を行わない。cf v1.2.0の `cf d1 query --local` は404になるため、リモートを対象にする `--local` なしのコマンドに切り替えない。詳細は `docs/development.md` を参照する。
 - 静的な確認が必要ならルートの `pnpm run check`、`pnpm run typecheck`、対象Workerの `pnpm --filter @cairn/<app> run build` を使う。
 
 ## 実ブラウザでの画面確認
