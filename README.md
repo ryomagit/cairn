@@ -35,16 +35,17 @@ Phase 0（基盤構築）を完了し、[Phase 1（データベース・API）](
 - 完了（P0-08）：API WorkerからDrizzle経由でローカルD1に接続し、`SELECT 1` の応答を確認
 - 完了（P0-09）：開発環境の一括起動と、Vitest・PlaywrightによるヘルスチェックとSSRの確認を整備
 - 完了（P0-10）：GitHub Actionsで依存関係のインストール、Biome、型チェック、Vitest、Playwright、両Workerのビルドを実行し、`Validate pull request` を `main` の必須チェックに設定
-- アプリの実装状況：Webはトップページ、APIはヘルスチェックまで。ナレッジAPIと認証は未実装
+- Webはトップページ、APIはヘルスチェックと仕様書まで実装。ナレッジAPIとCairnのユーザー認証は未実装
 - 整備済み：[ADR-0001：pnpm Workspacesによるモノレポの採用](docs/adr/0001-use-pnpm-workspaces.md)
 - 整備済み：初期ADR 0002・0003と[Phase 0実装計画](docs/plans/phase-0.md)
 - 完了（P0-11）：Cloudflareの開発環境で、公開Web Workerから非公開API WorkerへのService BindingとトップページのSSRを確認
 - 完了（P0-12）：実際の構成とコマンドに合わせて、アーキテクチャと開発手順を文書化
 - 完了（P1-01〜02）：ナレッジのデータモデルを決め、Drizzleスキーマと取得・登録用の型を定義。DBパッケージの型チェックを追加
 - 完了（P1-03）：初回マイグレーションをローカルD1に適用し、テーブル・制約・索引と再適用時の履歴を確認（[開発手順](docs/development.md)）
-- 完了（P1-04 Task 1〜6・8）：ナレッジAPIのREST・入出力・エラー・ページネーションを設計し、Zod共有スキーマと38件のVitestテストを追加。Task 7のHono・OpenAPI連携は次の作業
+- 完了（P1-04）：ナレッジAPIの設計とZod共有スキーマを整備。ヘルスチェックでOpenAPI 3.1とScalarの連携をローカル確認済み
+- 開発用Web WorkerはCloudflare Accessで保護済み。仕様書のクラウド反映・確認は未実施
 
-リポジトリルートで `pnpm dev` を実行するとWebとAPIの両Workerが起動します。各WorkerのURLは起動ログに表示されます。
+リポジトリルートで `pnpm dev` を実行し、Web側の起動URLで `/api/docs` を開くと、Scalarから `GET /api/health` を試せます。
 
 - APIのテストは `pnpm --filter @cairn/api run test` で実行します。
 - E2Eテストは `pnpm exec playwright install chromium` でChromiumを用意し、`pnpm run test:e2e` で実行します。Playwrightがポート5173と5174でWorkerを起動するため、一括起動中なら先に停止してください。

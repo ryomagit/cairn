@@ -57,5 +57,7 @@ ADRを作成した際に、以下の表へ追加し、タイトルから文書�
 | 0001 | [pnpm Workspacesによるモノレポの採用](0001-use-pnpm-workspaces.md) | Accepted |
 | 0002 | [WebとAPIを独立したWorkersとして構成する](0002-use-two-workers.md) | Accepted |
 | 0003 | [Cloudflare CLIとVite plugin v2系の採用](0003-use-cloudflare-cli.md) | Accepted |
+| 0004 | [Honoのルート定義からOpenAPI仕様書を生成しScalarで表示する](0004-use-openapi-scalar.md) | Accepted |
+| 0005 | [Cloudflare Accessで開発用Web Worker全体を保護する](0005-protect-dev-worker.md) | Accepted |
 
 Gitでの記録方法は[Gitの運用ルール](../git-workflow.md)に従う。

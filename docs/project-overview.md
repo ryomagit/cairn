@@ -62,7 +62,7 @@ Cairn（ケルン）は、学習内容や技術ナレッジを蓄積・整理・
 | --- | --- |
 | フロントエンド | TypeScript、React、TanStack Start、TanStack Router、TanStack Query |
 | スタイリング・UI | Tailwind CSS、shadcn/ui |
-| バックエンド | TypeScript、Hono、Zod、REST API、OpenAPI |
+| バックエンド | TypeScript、Hono、Zod、REST API、OpenAPI 3.1、Scalar |
 | API通信の追加候補 | Hono RPC（必要に応じて採用） |
 | データベース | Cloudflare D1（SQLite）、Drizzle ORM、Drizzle Kit |
 | 認証・認可 | Better Auth、GitHub OAuth。Google OIDC・Keycloakは後続段階で追加 |
@@ -210,16 +210,16 @@ Phase 0を完了し、[Phase 1の実装計画](plans/phase-1.md)に沿ってデ�
 | Web Worker | TanStack Startを導入し、トップページのSSRとローカルビルドを確認済み |
 | WebとAPIの接続 | HTTP Service Bindingで接続。Web経由のGET・POST転送と、トップページのSSRからのAPI呼び出しをローカルで確認済み |
 | DB接続 | API WorkerにD1 Bindingを追加し、`packages/db` のDrizzle経由でローカルD1への `SELECT 1` を確認済み |
-| ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでsharedのZodスキーマ38件とHonoのヘルスチェック、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
+| ローカル開発・テスト | `pnpm dev` でWeb・APIを一括起動。VitestでsharedのZodスキーマ38件とAPIのヘルスチェック・仕様書JSON・ScalarのHTML、PlaywrightでWeb経由のAPI疎通と初回HTMLのSSRを確認済み |
 | CI | `main` 向けPRで依存関係のインストール、Biome、型チェック、Vitest、Playwright、API・Web Workerのビルドを実行し、成功を確認済み |
 | DB設計・スキーマ（P1-01〜02） | 所有者を含む6列、タイトルのCHECK制約、一覧用の複合インデックスをDrizzleで定義。取得・登録用の型を公開し、DB単体とワークスペース全体の型チェックを確認済み |
 | 初回マイグレーション（P1-03） | ローカルD1でテーブル・制約・索引と再適用時の履歴を確認。クラウドD1には未適用 |
-| API設計・共有スキーマ（P1-04 Task 1〜6・8） | REST経路・入出力・RFC 9457・カーソル方式を設計。Zod 4.6.7スキーマと38件のsharedテストを追加し、CIで実行。Hono・OpenAPI連携とナレッジAPIは未実装 |
-| Cloudflareの開発環境 | `cairn-web-dev` と `cairn-api-dev` をデプロイ済み。Web経由の `/api/health` とトップページのSSRはHTTP 200、APIの `workers.dev` URLへの直接アクセスはHTTP 404を確認 |
+| API設計・共有スキーマ（P1-04） | REST経路・入出力・RFC 9457・カーソル方式を設計。Zod共有スキーマを整備し、ヘルスチェックで[OpenAPIとScalar](adr/0004-use-openapi-scalar.md)をローカル検証。ナレッジAPIは未実装 |
+| Cloudflareの開発環境 | WebとAPIをデプロイ済み。[Cloudflare Access](adr/0005-protect-dev-worker.md)でWebを保護し、未認証時の転送と認証後のトップページ表示を確認。仕様書は未デプロイ |
 | クラウド上のD1 | API Workerの `DB` Bindingに開発用D1を指定。クラウド上でのSQL実行は未確認 |
 | 本番デプロイ | 未実施 |
 
-[アーキテクチャ](architecture.md)と[開発手順](development.md)にPhase 0の構成とコマンドを記録しました。P1-04ではREST経路・入出力・RFC 9457・カーソル方式を設計し、Zod共有スキーマと38件のテストを追加しました。次はHonoとOpenAPI 3.1を連携します。
+直近の作業はP1-04のマージ後に開発環境で仕様書を確認することです。[Phase 1の計画](plans/phase-1.md)では次にP1-05でローカル専用の所有者設定と記事作成を扱います。
 
 ## 11. 次の段階で具体化する事項
 
