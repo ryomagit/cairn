@@ -16,6 +16,14 @@ pnpm install --frozen-lockfile
 
 `--frozen-lockfile` は依存関係の宣言とlockfileが一致していることを要求します。依存を変更する場合はpnpmで追加・更新し、lockfileもコミットに含めます。
 
+### VS CodeでTypeScript 7を使う
+
+CLIとエディターで診断が異なる場合は、まず `pnpm exec tsc --version` と `pnpm --filter @cairn/api typecheck` でプロジェクト側を確認します。VS Code 1.151.1で内蔵の6.0.3しか選べなかった環境では、以下の手順で解消しました。
+
+1. リポジトリルートを開き、Microsoftの [TypeScript (Native Preview)](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview) をインストールします。
+2. TypeScriptファイルを開き、コマンドパレットで `TypeScript (Native Preview): Enable (Experimental)` を実行します。必要に応じてウィンドウを再読み込みします。
+3. エディターとCLIで診断を比較します。ネイティブ言語サービスがすでに有効な場合は追加設定は不要です。
+
 ## 2. ローカルで起動する
 
 ```sh
@@ -25,6 +33,12 @@ pnpm dev
 Web WorkerとAPI Workerが一括で起動します。ポートは空き状況と起動順で変わるため、`apps/web dev` のログに表示されたURLをブラウザで開きます。トップページに `API Health Status: ok` が表示され、同じURLの `/api/health` がHTTP 200と `{"status":"ok"}` を返せば、WebからAPIに届いています。終了は起動したターミナルで `Ctrl+C` を押します。
 
 個別に起動する場合は `pnpm --filter @cairn/api dev` と `pnpm --filter @cairn/web dev` を使います。WebからAPIを利用するときは両方を起動します。Codexに起動やブラウザでの共同確認を任せる場合は [`run-cairn`](../.agents/skills/run-cairn/SKILL.md) を使えます。
+
+### API仕様を確認する
+
+1. Web側の起動URLで `/api/openapi.json` を開き、`openapi` が `3.1.0`、`paths` に `/api/health` の `get` があることを確認します。
+2. 同じWeb側の `/api/docs` を開き、Scalarで `GET /api/health` の「Test Request」から「Send」を押します。HTTP 200と `{"status":"ok"}` が期待値です。
+3. HTMLは返るのに画面が表示されない場合は、開発者ツールのNetworkで仕様書JSONと外部CDN（jsDelivr）のJavaScriptを取得できたか確認します。
 
 ### ローカルD1にマイグレーションを適用する
 
@@ -79,7 +93,7 @@ pnpm --filter @cairn/api run build
 pnpm --filter @cairn/web run build
 ```
 
-`check` はBiome、`typecheck` はWeb・API・DB・sharedの型チェックです。VitestはsharedのZodスキーマとAPIのHonoヘルスチェックを個別にテストします。sharedのテストだけ実行するには `pnpm --filter @cairn/shared run test` を使います。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
+`check` はBiome、`typecheck` はWeb・API・DB・sharedの型チェックです。VitestはsharedのZodスキーマとAPIのヘルスチェック・仕様書JSON・ScalarのHTML（仕様書の参照先を含む）を個別にテストします。sharedのテストだけ実行するには `pnpm --filter @cairn/shared run test` を使います。ビルド成果物は各Workerの `.cloudflare/output/` に生成されます。
 
 PlaywrightでWeb経由のAPI疎通とSSRを確認するには、Chromiumを用意して次を実行します。テストはWorkerをポート5173と5174で起動するため、それらのポートを使っているローカル開発サーバーは先に停止してください。
 
@@ -94,6 +108,18 @@ pnpm run test:e2e
 
 デプロイ先は、開発用D1を用意したCloudflareアカウントです。[APIの設定](../apps/api/cloudflare.config.ts)で `DB` がそのアカウントの開発用D1を参照し、[Webの設定](../apps/web/cloudflare.config.ts)で `API` が開発用API Workerを参照していることを確認します。別アカウントで再現する場合は、そのアカウントに開発用D1を用意し、API設定のD1 IDを合わせてから進めます。
 
+### 開発用Web WorkerをCloudflare Accessで保護する
+
+既存環境では設定済みです。別環境で再現するときは、仕様書を含む版の公開前に次を確認します。Accessの設定はCloudflare側で管理し、リポジトリのWorker設定だけでは再現されません。
+
+1. Zero Trustの初期設定後、Integrations → Identity providersで [One-time PIN](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/) を追加します。登録済みなら再利用します。
+2. Access controls → Policiesで `allow-personal-account` を作成します。ActionはAllow、セッションは24時間、IncludeのEmailsには許可する本人のアドレスだけを指定します。IncludeはOR条件なので、ログイン方法を別のInclude条件に追加しません。
+3. Workers & Pages → `cairn-web-dev` → Settings → Domains & Routesで通常の `workers.dev` URLのAccess設定を開きます。「すべての Traffic」に上記ポリシーだけを適用します。
+4. Zero Trust → Access controls → Applicationsで対象ホストとポリシーを照合します。Login methodsで全プロバイダーの許可をオフにし、One-time PINだけを選択して保存します。
+5. 下記の未認証チェックを実施します。認証なしで内容を取得できる場合はデプロイを止め、対象ホスト・スコープ・ポリシーを確認します。
+
+### デプロイ
+
 はじめに `--dry-run` でローカルの成果物を検証できます。実際に公開するときは、必要に応じて `cf auth login` で認証し、API → Webの順にデプロイします。
 
 ```sh
@@ -103,4 +129,19 @@ pnpm --filter @cairn/api exec cf deploy
 pnpm --filter @cairn/web exec cf deploy
 ```
 
-Webのデプロイ出力に表示された公開URLを使い、`/api/health` がHTTP 200と `{"status":"ok"}` を返すこと、`/` の初回HTMLに `API Health Status: ok` が含まれることを確認します。APIの通常の `workers.dev` URLは無効です。ヘルスチェックはAPIへの疎通確認で、クラウド上のD1でのSQL実行は未確認です。
+### 未認証・認証後の動作を確認する
+
+Webの通常URLを指定して、CookieなしでGETします。転送先へ追従せず、認証情報を含み得るクエリは表示しません。
+
+```sh
+base_url='https://cairn-web-dev.short-wolverine.workers.dev'
+for endpoint in / /api/health /api/openapi.json /api/docs; do
+  echo "$endpoint"
+  curl -sS -A 'Cairn-Access-Check/1.0' -D - -o /dev/null "$base_url$endpoint" |
+    grep -Ei '^(HTTP/|location:)' | cut -d '?' -f1
+done
+```
+
+- 未認証時は4経路ともHTTP 302で、Locationが自分のチームのCloudflare AccessログインURLを指すことを確認します。転送はWorkerの手前で起きるため、これだけでは各ルートの存在は確認できません。
+- シークレットウィンドウでWebを開き、許可したアドレスとメールで届いたPINで認証します。トップページの初回HTMLに `API Health Status: ok` があり、`/api/health` がHTTP 200と `{"status":"ok"}` を返すことを確認します。仕様書のデプロイ後は同じウィンドウでローカルと同じ手順でJSONとScalarを確認します。
+- PINや `CF_Authorization` Cookieの値をログ、スクリーンショット、PRに残さないでください。ヘルスチェックはD1へSQLを送信しません。
